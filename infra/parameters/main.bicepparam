@@ -1,7 +1,10 @@
 using '../main.bicep'
 
-param accountName = 'nana-mein-patatas-test-name-001'
-param rgName = 'rg-${accountName}'
+param baseName = 'nana-mein-patatas'
+param versionRelease = 'test-001'
+
+param aifName = 'aif-${baseName}-${versionRelease}'
+param rgName = 'rg-${baseName}-${versionRelease}'
 
 param rgLocation = 'southeastasia'
-param foundryLocation = 'eastus2'
+param aifLocation = 'eastus2'
