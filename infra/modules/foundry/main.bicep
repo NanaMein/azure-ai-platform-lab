@@ -6,10 +6,11 @@ param location string
 param tags object = {}
 
 
+var aifName = 'aif-${name}'
 var aifProjectName string = '${name}-project'
 
 resource foundry 'Microsoft.CognitiveServices/accounts@2026-07-01' = {
-  name: name
+  name: aifName
   location: location
   sku: {
     name: 'S0'
@@ -20,7 +21,7 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2026-07-01' = {
   }
   properties: {
     apiProperties: {}
-    customSubDomainName: name
+    customSubDomainName: aifName
     networkAcls: {
       defaultAction: 'Allow'
       virtualNetworkRules: []

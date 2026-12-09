@@ -1,7 +1,7 @@
 using '../main.bicep'
 
 var baseName = 'nana-mein-patatas'
-var versionRelease = 'test-002'
+var versionRelease = 'test-001'
 
 param name = '${baseName}-${versionRelease}'
 param rgLocation = 'southeastasia'

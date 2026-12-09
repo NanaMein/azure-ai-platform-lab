@@ -17,7 +17,7 @@ module foundry './modules/foundry/main.bicep' = {
   name: 'deploy-foundry-${name}'
   scope: rg
   params: {
-    name: 'aif-${name}'
+    name: name
     location: aifLocation
     tags: tags
   }
