@@ -1,13 +1,16 @@
 targetScope = 'resourceGroup'
 
-param aifName string
-param aifLocation string
-param aifNameProject string = '${aifName}-project'
+
+param name string
+param location string
 param tags object = {}
 
+
+var aifProjectName string = '${name}-project'
+
 resource foundry 'Microsoft.CognitiveServices/accounts@2026-07-01' = {
-  name: aifName
-  location: aifLocation
+  name: name
+  location: location
   sku: {
     name: 'S0'
   }
@@ -17,16 +20,16 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2026-07-01' = {
   }
   properties: {
     apiProperties: {}
-    customSubDomainName: aifName
+    customSubDomainName: name
     networkAcls: {
       defaultAction: 'Allow'
       virtualNetworkRules: []
       ipRules: []
     }
     allowProjectManagement: true
-    defaultProject: aifNameProject
+    defaultProject: aifProjectName
     associatedProjects: [
-      aifNameProject
+      aifProjectName
     ]
     publicNetworkAccess: 'Enabled'
     storedCompletionsDisabled: false
