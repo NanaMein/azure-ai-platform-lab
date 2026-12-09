@@ -2,7 +2,7 @@ targetScope = 'resourceGroup'
 
 param aifName string
 param aifLocation string
-param aifNameProject = '${aifName}-project'
+param aifNameProject string = '${aifName}-project'
 param tags object = {}
 
 resource foundry 'Microsoft.CognitiveServices/accounts@2026-07-01' = {
