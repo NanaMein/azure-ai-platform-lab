@@ -12,8 +12,8 @@ resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   tags: tags
 }
 
-
-module foundry './modules/foundry/main.bicep' = {
+param deployFoundry bool = false
+module foundry './modules/foundry/main.bicep' = if (deployFoundry) {
   name: 'deploy-foundry-${name}'
   scope: rg
   params: {

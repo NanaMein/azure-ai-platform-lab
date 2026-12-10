@@ -7,6 +7,8 @@ param name = '${baseName}-${versionRelease}'
 param rgLocation = 'southeastasia'
 param aifLocation = 'eastus2'
 
+param deployFoundry = true
+
 param tags = {
   env: 'dev'
 }
