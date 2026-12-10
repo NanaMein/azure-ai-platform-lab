@@ -20,9 +20,9 @@ FULL_AZ_STACK_TEMPLATE = dedent(f"""
 Review the expected infrastructure changes before applying them.
 
 ```powershell
-$stackName = '{STACK_NAME}'
+$stackName = "{STACK_NAME}"
 $subId = az account show --query id -o tsv
-$stackId = '/subscriptions/$subId/providers/Microsoft.Resources/deploymentStacks/$stackName'
+$stackId = "/subscriptions/$subId/providers/Microsoft.Resources/deploymentStacks/$stackName"
 
 az stack-whatif sub create `
     --name '{STACK_NAME}-whatif' `
