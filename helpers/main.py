@@ -66,6 +66,20 @@ az stack sub show --name stack-name-001 -o table
 az stack sub delete --name stack-name-001 --yes
 ```
 *Note: deleteResources* controls what happens to resources when they are unmanaged by the stack. It does not mean that deleting the stack always deletes every resource. Understand the stack's unmanage behavior before deleting production infrastructure.
+
+
+4. Important: Don't immediately rerun the deployment
+Your request might have reached Azure before the connection was interrupted.
+
+First, check whether the deployment stack was created.
+
+Check the stack:
+```powershell
+az stack sub show `
+    --name example-stack-name-01 `
+    --query "{{name:name, provisioningState:provisioningState, id:id}}" `
+    -o yaml
+```
 """
 )
 
