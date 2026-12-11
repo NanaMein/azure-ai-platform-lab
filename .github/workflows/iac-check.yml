@@ -1,0 +1,42 @@
+name: IaC Static Checks (No Login)
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/iac-checks.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/iac-checks.yml"
+
+jobs:
+  bicep-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint and build Bicep
+        run: |
+          set -euo pipefail
+          az bicep lint --file ./infra/main.bicep
+          az bicep build --file ./infra/main.bicep --stdout > /dev/null
+
+  terraform-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Format, init (offline), and validate Terraform
+        run: |
+          set -euo pipefail
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
